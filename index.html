@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ElectroJam Effects — free VST3 &amp; CLAP audio plugins</title>
+  <meta name="description"
+        content="ElectroJam Effects: a free set of 33 audio plugins (VST3 and CLAP) for Windows and macOS — EQ, dynamics, filters, modulation, delays, and reverbs.">
+  <style>
+    :root {
+      --bg: #14161a; --panel: #1d2127; --fg: #eef1f5; --muted: #aab2bd;
+      --accent: #5cc8ff; --accent-fg: #06121b; --border: #303640;
+      --focus: #ffd166;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 17px/1.6 system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, .btn:focus-visible {
+      outline: 3px solid var(--focus); outline-offset: 2px;
+    }
+    .skip {
+      position: absolute; left: -999px; top: 0; background: var(--accent);
+      color: var(--accent-fg); padding: .6rem 1rem; border-radius: 0 0 6px 0;
+      font-weight: 700; z-index: 10;
+    }
+    .skip:focus { left: 0; }
+    header, main, footer { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding-top: 2.5rem; }
+    h1 { font-size: 2.2rem; margin: 0 0 .25rem; }
+    .tagline { color: var(--muted); font-size: 1.15rem; margin: 0 0 1.5rem; }
+    h2 { font-size: 1.5rem; margin: 2.5rem 0 .75rem; border-bottom: 1px solid var(--border); padding-bottom: .35rem; }
+    h3 { font-size: 1.15rem; margin: 1.5rem 0 .5rem; }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1rem 0;
+    }
+    .downloads { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 620px) { .downloads { grid-template-columns: 1fr; } }
+    .btn {
+      display: inline-block; background: var(--accent); color: var(--accent-fg);
+      text-decoration: none; font-weight: 700; padding: .7rem 1.1rem;
+      border-radius: 8px; margin: .35rem .35rem .35rem 0;
+    }
+    .btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .btn:hover { filter: brightness(1.08); }
+    code, kbd {
+      background: #0e1014; border: 1px solid var(--border); border-radius: 5px;
+      padding: .1rem .4rem; font-size: .92em;
+    }
+    pre {
+      background: #0e1014; border: 1px solid var(--border); border-radius: 8px;
+      padding: 1rem; overflow-x: auto;
+    }
+    .note {
+      border-left: 4px solid var(--accent); background: #182028;
+      padding: .75rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0;
+    }
+    ul.fx { columns: 2; -webkit-columns: 2; gap: 2rem; }
+    @media (max-width: 620px) { ul.fx { columns: 1; } }
+    footer { color: var(--muted); font-size: .92rem; padding: 2.5rem 1.25rem 3rem; }
+    footer h2 { color: var(--fg); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <h1>ElectroJam Effects</h1>
+    <p class="tagline">A free set of <strong>33 audio plugins</strong> — VST3 &amp; CLAP — for Windows and macOS.</p>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="dl-h">
+      <h2 id="dl-h">Download</h2>
+      <p>All plugins are bundled together. Pick your platform:</p>
+      <div class="downloads">
+        <div class="panel">
+          <h3>Windows</h3>
+          <p>Installer (recommended) — installs every VST3 and CLAP for you:</p>
+          <p>
+            <a class="btn"
+               href="https://github.com/Electro-Jam-Instruments/electrojam-effects/releases/latest/download/ElectroJam-Effects-Setup.exe">
+              Download installer (.exe)
+            </a>
+          </p>
+          <p>Or a plain zip of the bundles:</p>
+          <p>
+            <a class="btn secondary"
+               href="https://github.com/Electro-Jam-Instruments/electrojam-effects/releases/latest/download/ElectroJam-Effects-Windows-VST3-CLAP.zip">
+              Download zip
+            </a>
+          </p>
+        </div>
+        <div class="panel">
+          <h3>macOS</h3>
+          <p>Zip of all VST3 &amp; CLAP bundles (Intel + Apple&nbsp;Silicon where built):</p>
+          <p>
+            <a class="btn"
+               href="https://github.com/Electro-Jam-Instruments/electrojam-effects/releases/latest/download/ElectroJam-Effects-macOS-VST3-CLAP.zip">
+              Download zip
+            </a>
+          </p>
+          <p class="tagline" style="font-size:.95rem">See the Gatekeeper note below — these builds are not yet notarized.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="install-h">
+      <h2 id="install-h">Installing</h2>
+
+      <h3>Windows</h3>
+      <p>Run the installer and follow the prompts, or unzip and copy the
+         <code>.vst3</code> folders to
+         <code>C:\Program Files\Common Files\VST3</code> and any
+         <code>.clap</code> files to
+         <code>C:\Program Files\Common Files\CLAP</code>. Rescan plugins in your DAW.</p>
+      <div class="note">
+        <strong>SmartScreen warning?</strong> Because these builds aren&rsquo;t
+        code-signed yet, Windows may show &ldquo;Windows protected your PC.&rdquo;
+        Choose <strong>More info → Run anyway</strong> to continue.
+      </div>
+
+      <h3>macOS</h3>
+      <p>Unzip, then move the <code>.vst3</code> bundles to
+         <code>~/Library/Audio/Plug-Ins/VST3</code> and the <code>.clap</code>
+         bundles to <code>~/Library/Audio/Plug-Ins/CLAP</code>. Rescan in your DAW.</p>
+      <div class="note">
+        <strong>&ldquo;Cannot be opened&rdquo; / unidentified developer?</strong>
+        These builds aren&rsquo;t notarized yet, so Gatekeeper quarantines them.
+        Clear the quarantine flag in Terminal (adjust the path to where you put them):
+        <pre><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/EJ_*.vst3
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/CLAP/EJ_*.clap</code></pre>
+        Then rescan in your DAW.
+      </div>
+    </section>
+
+    <section aria-labelledby="fx-h">
+      <h2 id="fx-h">What&rsquo;s included</h2>
+      <p>33 plugins across six families. Every plugin exposes named, automatable
+         parameters with readable values, so they work with screen readers in
+         hosts like REAPER + OSARA.</p>
+      <ul class="fx">
+        <li>EJ Gain</li>
+        <li>EJ EQ Band</li>
+        <li>EJ Tilt EQ</li>
+        <li>EJ Graphic EQ</li>
+        <li>EJ Vintage EQ</li>
+        <li>EJ DC Block</li>
+        <li>EJ SVF Filter</li>
+        <li>EJ Ladder Filter</li>
+        <li>EJ Auto Wah</li>
+        <li>EJ Gritty Bandpass</li>
+        <li>EJ Gate</li>
+        <li>EJ Compressor</li>
+        <li>EJ Limiter</li>
+        <li>EJ Dynamic EQ</li>
+        <li>EJ Soft Clip</li>
+        <li>EJ Saturation</li>
+        <li>EJ Tube</li>
+        <li>EJ Coloration</li>
+        <li>EJ Delay</li>
+        <li>EJ Stereo Delay</li>
+        <li>EJ Ping-Pong</li>
+        <li>EJ Multi-Tap</li>
+        <li>EJ Tape Delay</li>
+        <li>EJ BBD Delay</li>
+        <li>EJ Mod Delay</li>
+        <li>EJ Chorus</li>
+        <li>EJ Flanger</li>
+        <li>EJ Phaser</li>
+        <li>EJ Tremolo</li>
+        <li>EJ Vibrato</li>
+        <li>EJ Ring Mod</li>
+        <li>EJ Algorithmic Reverb</li>
+        <li>EJ Convolution Reverb</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer aria-labelledby="credits-h">
+    <h2 id="credits-h">Credits &amp; licenses</h2>
+    <p>Built by <strong>ElectroJam</strong>. Plugins built on the following
+       open-source components:</p>
+    <ul>
+      <li><a href="https://github.com/DISTRHO/DPF">DPF (DISTRHO Plugin Framework)</a> — ISC license.</li>
+      <li><a href="https://github.com/HiFi-LoFi/FFTConvolver">FFTConvolver</a> — MIT license.</li>
+      <li>Jack Lyons Concert Hall impulse responses, OpenAIR / University of York — CC&nbsp;BY&nbsp;4.0.</li>
+    </ul>
+    <p>VST is a trademark of Steinberg Media Technologies GmbH.</p>
+  </footer>
+</body>
+</html>
