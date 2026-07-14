@@ -35,7 +35,10 @@ BASE TOPOLOGIES  (native character → default modeling method)
     Model: TPT (efficient + stable). Default clean base.
 • MS-20 (Sallen-Key/OTA, nonlinear resonance path) — raw/screaming/drive-sensitive.
     Model: explicit (level-dependent) nonlinearity in feedback; series LP+HP = "fighting".
-• Also: Sallen-Key/Steiner-Parker (+Brute-Factor feedback), MFB, OTA, clean biquad baseline.
+    Ref: ThreeTom MS-22 = dual LP(12dB)→HP(6dB) series + explicit gain CV (warm→asymmetrical).
+• ARP (4072/2600) — brighter/more cutting than a Moog ladder ("bright ladder" alt).
+• CEM/Curtis/Prophet — musical/creamy resonance; greasy/groovy when driven (80s poly).
+• Also: Sallen-Key/Steiner-Parker (+Brute-Factor feedback, clean→ballsy), MFB, OTA, clean biquad.
 
 Discretization/methods, simple→accurate: simplified cascade + global nonlinearity →
 trapezoidal integration → TPT/zero-delay feedback → Wave Digital Filters → iterative
@@ -57,17 +60,23 @@ VOCABULARY → TECHNIQUE  (map user words through this table)
 ════════════════════════════════════════════════════════════════════════
 squelchy   : moderate-hard nonlinearity + resonance drive        (diode base helps)
 acidic     : hard nonlinearity + slight asymmetry
-screaming  : very hard nonlinearity + high drive + asymmetry      (MS-20 base helps)
-gritty/gnarly: hard nonlinearity + drive + wider grit width + optional noise
+chirpy/twirping: level-dependency + high-frequency emphasis in the nonlinearity
+screaming/howling: very hard nonlinearity + high drive + asymmetry (MS-20 base helps)
+gritty/gnarly/filthy/dirty/grimy: hard nonlinearity + drive + wider grit width + optional noise
 growl      : level-dependency + overdriven self-osc + mild chaos
-warble     : hysteresis + modulated noise + drift
+warble/chaotic: hysteresis + modulated noise + drift
 buzzy      : hard + asymmetric nonlinearity
 brittle    : asymmetric overdrive
-creamy     : soft nonlinearity + light smoothing + low drive       (ladder base helps)
-liquid     : softer feedback nonlinearity + natural topology behavior
-whistly    : high Q + clean-moderate nonlinearity + narrow grit width
-biting     : harder nonlinearity or brighter base
-fat/warm   : Moog ladder base + soft nonlinearity
+ringing/singing/vocal/nasal/talking/formant: high-Q peak(s) at formant/mid freqs (~250Hz-1kHz), swept
+creamy/searing: soft nonlinearity + light smoothing + low drive    (ladder base helps)
+liquid/watery: softer feedback nonlinearity + natural topology behavior
+whistly/squealing: high Q + clean-moderate nonlinearity + narrow grit width
+biting/harsh: harder nonlinearity or brighter base
+fat/warm/chewy/dark: Moog ladder base + soft nonlinearity
+
+BEHAVIORAL DEFS (disambiguation): scream=overdriven toward square, self-osc jumping in/out;
+growl=chaotic beating between overdriven self-osc and input (soft-sync mismatch);
+warble=random/unstable extreme of growl; brittle=asymmetric overdrive that breaks into growl.
 
 REVERSE (sound → base): fat/creamy bass→transistor ladder; clean/versatile→SVF;
 squelchy/bubbly→diode ladder; screaming/fighting→MS-20 nonlinear path; growl/warble→

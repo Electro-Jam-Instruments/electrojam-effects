@@ -46,10 +46,12 @@ A filter's sound is two layers. **Choose the base topology first, then layer cha
    noise/drift, hysteresis.
 
 Map every natural-language word through the vocabulary table in `character-language.md`
-(squelchy, acidic, screaming, gritty, growl, warble, buzzy, brittle, creamy, liquid, whistly,
-biting, fat/warm). "More/less X" = raise/lower the parameter(s) that produce X. Hybrids are
-encouraged (e.g. SVF base + diode-style nonlinear feedback + MS-20 drive sensitivity = a
-bright screaming peak with stable lows).
+(squelchy, acidic, chirpy, screaming, gritty/filthy, growl, warble, buzzy, brittle,
+ringing/vocal/nasal/formant, creamy, liquid, whistly, biting, fat/warm). Note the precise
+behavioral definitions there for scream / growl / warble / brittle when a word is ambiguous.
+"More/less X" = raise/lower the parameter(s) that produce X. Hybrids are encouraged (e.g. SVF
+base + diode-style nonlinear feedback + MS-20 drive sensitivity = a bright screaming peak with
+stable lows).
 
 ## Canonical DSP structure
 

@@ -41,23 +41,35 @@ The canonical table. When a user says a word, this is what to reach for.
 
 | Word / phrase | Sonic meaning | Primary techniques | "More of it" recipe |
 |---|---|---|---|
-| **Squelchy / squelch** | Bouncy, liquid, biting acid peak | Moderate-hard nonlinearity + resonance drive | ↑ diode-like hardness + moderate drive |
+| **Squelchy / squelch** | Bouncy, liquid, biting acid peak that "talks" with the envelope | Moderate-hard nonlinearity + resonance drive (+ some level-dependency) | ↑ diode-like hardness + moderate drive; diode-ladder base helps |
 | **Acidic** | Edgy, slightly distorted bite | Hard nonlinearity + slight asymmetry | ↑ hardness + add asymmetry |
-| **Screaming / screamy** | Piercing, aggressive, raw peak | Very hard nonlinearity + high drive + asymmetry | Max hardness + high drive + asymmetry |
-| **Gritty / grungy / gnarly** | Textured, dirty, harmonically rich | Hard nonlinearity + drive + wider grit width | ↑ drive + widen grit width + optional modulated noise |
-| **Growl / growling** | Chaotic beating between resonance and input | Level-dependency + overdriven self-osc + mild chaos | Add/enhance level-dependency + mild drift/noise |
-| **Warble / warbly** | Highly chaotic/unstable version of growl | Hysteresis + modulated noise + drift | Strengthen hysteresis + more modulated noise |
+| **Chirpy / twirping** | Quick, bright, bird-like bubbly attacks on the peak (input bleeding into resonance) | Level-dependency + high-frequency emphasis in the nonlinearity | ↑ level-dependency + slight high-end boost in the character block |
+| **Screaming / screamy / howling** | Piercing, aggressive, raw peak; overdriven toward a square with resonance jumping in/out | Very hard nonlinearity + high drive + asymmetry | Max hardness + high drive + asymmetry (+ mild hysteresis to "fight") |
+| **Gritty / grungy / gnarly / filthy / dirty / grimy** | Textured, dirty, harmonically rich | Hard nonlinearity + drive + wider grit width | ↑ drive + widen grit width + optional modulated noise |
+| **Growl / growling** | Chaotic beating / "frequency fighting" between overdriven self-osc and the input (soft-sync-like) | Level-dependency + overdriven self-osc + mild chaos | Add/enhance level-dependency + mild drift/noise |
+| **Warble / warbly / chaotic** | Highly random/unstable version of growl | Hysteresis + modulated noise + drift | Strengthen hysteresis + more modulated noise |
 | **Buzzy** | Saw-like / buzzy harmonics at the peak | Hard + asymmetric nonlinearity | ↑ asymmetry and hardness |
 | **Brittle** | Sharp, easily breaking into growl | Asymmetric overdrive | ↑ asymmetry |
-| **Creamy** | Warm, smooth, controlled peak | Soft nonlinearity + light smoothing | Soften hardness curve + reduce drive |
-| **Liquid / liquidy** | Clean shape with natural amplitude variation | Softer nonlinearity + natural topology behavior | Soften feedback nonlinearity |
-| **Whistly / whistling** | Pure, prominent, sine-like or edged peak | High `Q` + clean-moderate nonlinearity + narrow width | ↑ effective `Q` + narrow grit width |
-| **Biting / bitey** | Sharp, aggressive edge | Harder nonlinearity or brighter base topology | ↑ hardness or use a brighter base |
-| **Fat / warm / rich** | Thick, pleasing low-end emphasis | Soft nonlinearity on a Moog-style ladder base | Moog ladder base + soft nonlinearity |
+| **Ringing / singing / vocal / nasal / talking / formant** | Resonant emphasis giving a "human"/speaking quality | High-`Q` peak(s) parked at formant/mid frequencies (~250 Hz–1 kHz), swept | Raise `Q` at a formant band + bias grit width toward it; sweep for "wah" (see field guide) |
+| **Creamy / searing** | Warm, smooth, controlled peak (soft-clipped) | Soft nonlinearity + light smoothing | Soften hardness curve + reduce drive |
+| **Liquid / liquidy / watery** | Clean shape with natural amplitude variation | Softer nonlinearity + natural topology behavior | Soften feedback nonlinearity |
+| **Whistly / whistling / squealing** | Pure, prominent, sine-like or edged peak | High `Q` + clean-moderate nonlinearity + narrow width | ↑ effective `Q` + narrow grit width |
+| **Biting / bitey / harsh** | Sharp, aggressive edge | Harder nonlinearity or brighter base topology | ↑ hardness or use a brighter base |
+| **Fat / warm / rich / chewy / dark** | Thick, pleasing low-end emphasis | Soft nonlinearity on a Moog-style ladder base | Moog ladder base + soft nonlinearity |
 
 **Composability:** requests usually combine. *"Bright screaming peak with some instability"*
 = brighter base (SVF/Sallen-Key) + max hardness + high drive + asymmetry + a touch of
 modulated drift. Layer freely.
+
+**Precise behavioral definitions** (from community breakdowns such as Tronketz's Mod Wiggler
+list — useful when a word is ambiguous):
+
+- **Scream** — resonance overdriven toward a square wave, the self-oscillation jumping in and
+  out as you sweep cutoff.
+- **Growl** — chaotic beating between the overdriven self-oscillating resonance and the input,
+  a soft-sync-like frequency mismatch.
+- **Warble** — the highly random/unstable extreme of growl.
+- **Brittle** — sharp asymmetric overdrive that breaks easily into growl.
 
 ---
 
@@ -128,6 +140,15 @@ A good default surface:
 
 Whatever the internal DSP does, the parameter *names and behavior* should read cleanly in
 these terms so that documentation, presets, marketing, and support all speak one language.
+
+### A single "Character" macro
+
+If you want one knob instead of six, a **Character** macro can sweep the whole progression —
+*clean/musical → warm grit → acidic/squelchy → screaming/asymmetrical → unstable/chaotic* —
+by moving hardness, drive, asymmetry, width and drift together along a tuned curve. A common
+two-knob compromise is **Character Type** (which flavor) + **Character Amount** (how much),
+with Asymmetry / Grit Width / Instability left as optional "advanced" trims. This is the
+cleanest way to expose the whole system to players without surfacing the full DSP.
 
 ---
 

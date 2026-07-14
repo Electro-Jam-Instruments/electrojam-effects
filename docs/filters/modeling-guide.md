@@ -15,6 +15,22 @@ This is the **modeling layer**. Pair it with the [`character-language.md`](./cha
 
 ## 1. Base topologies & how to model each
 
+**Quick native-character reference** (before any character-layer seasoning). Community
+descriptors hold up remarkably consistently once you account for the base:
+
+| Base | Native descriptors | High-resonance behavior |
+|---|---|---|
+| Moog transistor ladder (24 dB) | fat, warm, rich, liquid, dark, creamy, chewy | thins bass slightly; self-osc to sine (sometimes with a volume drop); can growl/undulate |
+| SVF / Oberheim SEM / OTA (12 dB, multi-mode) | clean, bright, focused, versatile, musical, polite, crystalline, punchy; buzzy resonance | more controlled/musical peak; holds low end; can go nasal/buzzy; needs added nonlinearity for raw grit |
+| Diode ladder (TB-303 / EMS) | squelchy, acidic, bubbly, chirpy/twirping, grittier | aggressive earlier; the defining "squelch" |
+| MS-20 (Sallen-Key / OTA nonlinear path) | screaming, gritty, aggressive, biting, harsh, gnarly, fighting, drive-sensitive | warm/squelchy → screaming/harsh as drive rises; series LP→HP "fights" the input |
+| ARP (4072 / 2600) | brighter, more cutting than a classic Moog ladder | strong, characterful resonance |
+| CEM / Curtis / Sequential Prophet | musical, creamy resonance; greasy/groovy when driven | clean-musical; chip behavior adds character under drive |
+| Sallen-Key / Steiner-Parker (+ "Brute Factor" feedback) | versatile; clean → big, unruly, wonky, ballsy with feedback | can self-osc unruly; keeps low end (opposite polarity vs. Moog) |
+| Clean biquad | precise, clinical, consistent; little inherent character | pure/sterile until nonlinearity is added |
+
+Details per topology follow.
+
 ### Moog-style transistor ladder (4-pole LP)
 - **Structure:** cascade of 4 transistor stages + global resonance feedback.
 - **Native character:** fat, warm, round, creamy; the classic bass-thinning as resonance rises.
@@ -48,9 +64,19 @@ This is the **modeling layer**. Pair it with the [`character-language.md`](./cha
 - **Native character:** raw, screaming, aggressive, drive-sensitive.
 - **Modeling:** put an explicit nonlinearity in the feedback (`tanh`, diode model, or richer);
   make it level-dependent for the fight/growl.
+- **Worked example (ThreeTom MS-22):** a dual **LP (12 dB) → HP (6 dB) in series** (after the
+  later OTA MS-20) with **explicit CV control over input gain** — from warm through
+  asymmetrical saturation — and a resonance that pushes further into "screamy" territory. The
+  series LP→HP interaction gives a "duophonic fighting resonance." A good template for exposing
+  **Peak Drive** as a first-class, CV-able parameter.
 
 ### Other topologies to support
-- **Sallen-Key (Steiner-Parker style)** — often with a feedback / "Brute Factor" path.
+- **ARP (4072 / 2600)** — brighter, more cutting than a classic Moog ladder; a distinctive
+  resonant voice worth offering as a "bright ladder" alternative.
+- **CEM / Curtis / Sequential Prophet** — musical, creamy resonance that can turn
+  "greasy/groovy" with certain chip behaviors when driven; the archetypal 80s-poly base.
+- **Sallen-Key (Steiner-Parker style)** — often with a feedback / "Brute Factor" path; clean →
+  big / unruly / ballsy with feedback, and it keeps low end at high resonance.
 - **Multiple-feedback (MFB)**.
 - **OTA-based** filters (Curtis/SSM-flavored).
 - **Clean biquad** — a neutral baseline to which character techniques are added.
@@ -72,6 +98,13 @@ This is the **modeling layer**. Pair it with the [`character-language.md`](./cha
 ---
 
 ## 3. Nonlinearity & diode modeling (simple → accurate)
+
+> **Grit is deterministic distortion, not noise.** The character at the resonant peak comes
+> from *harmonic generation* when the feedback signal is clipped, saturated, or
+> asymmetrically shaped — not from added noise (though controlled noise/drift can enhance the
+> "alive" feel). Input/drive **level** matters enormously, and the base **topology** shapes
+> how the grit appears: coupled and squelchy on diode ladders, drive-sensitive and "fighting"
+> on MS-20 paths, warm even when pushed on Moog ladders.
 
 Multiple choices for the nonlinearity — especially the diode, which defines much of the
 squelch/scream character.
