@@ -1,0 +1,1086 @@
+<title>The Filter Field Guide — ElectroJam Effects</title>
+<meta name="description" content="Synth filter topology, sound, vocabulary, Eurorack modules, genre recipes and creative techniques — a working reference for ElectroJam Effects.">
+<style>
+  :root {
+    /* light — "printed manual / brushed panel" */
+    --bg: #e9e7e1;
+    --panel: #f6f4ef;
+    --panel-2: #fdfcf9;
+    --fg: #201c14;
+    --muted: #6c6555;
+    --faint: #8f887a;
+    --border: #d6d0c3;
+    --border-2: #c7c0b0;
+    --accent: #b76a11;      /* amber, darkened for text/legibility on light */
+    --accent-fill: #f5a13a; /* amber for solid fills */
+    --accent-ink: #2a1c08;
+    --peak: #d23a49;
+    --grid: rgba(32,28,20,.08);
+    --curve-glow: rgba(183,106,17,.16);
+
+    /* semantic families (tuned for light ground) */
+    --f-warm: #b76a11;
+    --f-scream: #cf3242;
+    --f-acid: #6f8f14;
+    --f-vocal: #7c4fce;
+    --f-reso: #0f8aa0;
+    --f-glass: #2f7fd1;
+    --f-dirt: #b25a20;
+    --f-motion: #14876a;
+    --f-dark: #5c6675;
+
+    --shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 28px rgba(30,22,8,.06);
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171410;
+      --panel: #211d16;
+      --panel-2: #2a251c;
+      --fg: #f2ece0;
+      --muted: #a89e8c;
+      --faint: #7d7565;
+      --border: #34301f;
+      --border-2: #423c29;
+      --accent: #f5a13a;
+      --accent-fill: #f5a13a;
+      --accent-ink: #2a1c08;
+      --peak: #ff5566;
+      --grid: rgba(242,236,224,.07);
+      --curve-glow: rgba(245,161,58,.18);
+
+      --f-warm: #f5a13a;
+      --f-scream: #ff5b6a;
+      --f-acid: #bcd94f;
+      --f-vocal: #bd93ff;
+      --f-reso: #4fd6e0;
+      --f-glass: #74baff;
+      --f-dirt: #e88a44;
+      --f-motion: #5fd6a0;
+      --f-dark: #93a0b2;
+
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 40px rgba(0,0,0,.35);
+    }
+  }
+  /* explicit toggle overrides — must win both directions */
+  :root[data-theme="light"] {
+    --bg:#e9e7e1; --panel:#f6f4ef; --panel-2:#fdfcf9; --fg:#201c14; --muted:#6c6555;
+    --faint:#8f887a; --border:#d6d0c3; --border-2:#c7c0b0; --accent:#b76a11;
+    --accent-fill:#f5a13a; --accent-ink:#2a1c08; --peak:#d23a49; --grid:rgba(32,28,20,.08);
+    --curve-glow:rgba(183,106,17,.16);
+    --f-warm:#b76a11; --f-scream:#cf3242; --f-acid:#6f8f14; --f-vocal:#7c4fce;
+    --f-reso:#0f8aa0; --f-glass:#2f7fd1; --f-dirt:#b25a20; --f-motion:#14876a; --f-dark:#5c6675;
+    --shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 28px rgba(30,22,8,.06);
+  }
+  :root[data-theme="dark"] {
+    --bg:#171410; --panel:#211d16; --panel-2:#2a251c; --fg:#f2ece0; --muted:#a89e8c;
+    --faint:#7d7565; --border:#34301f; --border-2:#423c29; --accent:#f5a13a;
+    --accent-fill:#f5a13a; --accent-ink:#2a1c08; --peak:#ff5566; --grid:rgba(242,236,224,.07);
+    --curve-glow:rgba(245,161,58,.18);
+    --f-warm:#f5a13a; --f-scream:#ff5b6a; --f-acid:#bcd94f; --f-vocal:#bd93ff;
+    --f-reso:#4fd6e0; --f-glass:#74baff; --f-dirt:#e88a44; --f-motion:#5fd6a0; --f-dark:#93a0b2;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 40px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: var(--sans); font-size: 17px; line-height: 1.62;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  a { color: var(--accent); }
+  ::selection { background: var(--accent-fill); color: var(--accent-ink); }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+  .prose { max-width: 680px; }
+
+  .eyebrow {
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent); font-weight: 600;
+  }
+  .muted { color: var(--muted); }
+
+  h1,h2,h3 { text-wrap: balance; }
+  h2 {
+    font-family: var(--mono); font-weight: 700; letter-spacing: -.01em;
+    font-size: clamp(1.5rem, 3.4vw, 2.15rem); margin: 0 0 .3rem;
+  }
+  h3 { font-size: 1.12rem; margin: 0; }
+
+  /* ---------- top nav ---------- */
+  header.nav {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; gap: 1.2rem; height: 56px; }
+  .brand {
+    font-family: var(--mono); font-weight: 700; letter-spacing: .02em; font-size: .95rem;
+    display: flex; align-items: center; gap: .55rem; white-space: nowrap;
+  }
+  .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-fill);
+    box-shadow: 0 0 0 3px var(--curve-glow); }
+  .nav-links { display: flex; gap: .2rem; margin-left: auto; flex-wrap: wrap; }
+  .nav-links a {
+    font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; padding: .4rem .6rem; border-radius: 6px;
+  }
+  .nav-links a:hover { color: var(--fg); background: var(--panel); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent-fill); outline-offset: 2px; border-radius: 4px;
+  }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 8px; top: 8px; z-index: 60; background: var(--accent-fill);
+    color: var(--accent-ink); padding: .5rem .9rem; border-radius: 6px; font-family: var(--mono); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem,5vw,3.5rem); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.5rem,4vw,3rem); align-items: center; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero h1 {
+    font-family: var(--mono); font-weight: 700;
+    font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.02; letter-spacing: -.02em;
+    margin: .6rem 0 0;
+  }
+  .hero h1 .peakword { color: var(--peak); }
+  .hero p.lede { font-size: clamp(1.05rem, 2.2vw, 1.22rem); color: var(--muted); margin: 1.1rem 0 0; max-width: 34ch; }
+  .hero-meta { display: flex; gap: 1.4rem; margin-top: 1.6rem; flex-wrap: wrap; }
+  .hero-meta .stat { font-family: var(--mono); }
+  .hero-meta .stat b { display: block; font-size: 1.5rem; color: var(--fg); font-weight: 700; }
+  .hero-meta .stat span { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+
+  .scope {
+    position: relative; border: 1px solid var(--border-2); border-radius: 14px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    padding: 14px; box-shadow: var(--shadow); aspect-ratio: 4/3;
+  }
+  .scope canvas { width: 100%; height: 100%; display: block; }
+  .scope .rlabel {
+    position: absolute; font-family: var(--mono); font-size: .62rem; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--faint);
+  }
+  .scope .rlabel.tl { top: 18px; left: 20px; }
+  .scope .rlabel.br { bottom: 18px; right: 20px; }
+
+  /* ---------- section scaffolding ---------- */
+  section { padding: clamp(2.2rem, 5vw, 3.6rem) 0; border-top: 1px solid var(--border); }
+  .sec-head { margin-bottom: 1.8rem; }
+  .sec-head .prose { margin-top: .5rem; }
+
+  /* ---------- technique cards ---------- */
+  .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1rem; }
+  .tech {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.15rem 1.2rem 1.25rem; position: relative; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: .55rem;
+  }
+  .tech.flag { border-color: color-mix(in srgb, var(--peak) 55%, var(--border)); }
+  .tech .tnum { font-family: var(--mono); font-size: .7rem; color: var(--faint); letter-spacing: .1em; }
+  .tech h3 { font-size: 1.06rem; line-height: 1.2; }
+  .tech p { margin: 0; font-size: .93rem; color: var(--muted); }
+  .tech .recipe {
+    font-family: var(--mono); font-size: .78rem; line-height: 1.5; color: var(--fg);
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: .55rem .7rem; margin-top: auto;
+  }
+  .tech .recipe b { color: var(--accent); font-weight: 600; }
+  .tag-hot {
+    align-self: flex-start; font-family: var(--mono); font-size: .62rem; letter-spacing: .1em;
+    text-transform: uppercase; color: #fff; background: var(--peak);
+    padding: .18rem .5rem; border-radius: 999px; font-weight: 600;
+  }
+
+  /* ---------- topology atlas ---------- */
+  .atlas { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px,1fr)); gap: 1rem; }
+  .topo {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .topo .plot { background: var(--panel-2); border-bottom: 1px solid var(--border); position: relative; }
+  .topo .plot canvas { width: 100%; height: 96px; display: block; }
+  .topo .plot .badges { position: absolute; top: 8px; right: 8px; display: flex; gap: .35rem; }
+  .badge {
+    font-family: var(--mono); font-size: .6rem; letter-spacing: .06em; text-transform: uppercase;
+    padding: .16rem .42rem; border-radius: 5px; border: 1px solid var(--border-2);
+    background: color-mix(in srgb, var(--bg) 60%, transparent); color: var(--muted); font-weight: 600;
+  }
+  .badge.osc { color: var(--f-reso); border-color: color-mix(in srgb, var(--f-reso) 45%, var(--border)); }
+  .topo .body { padding: 1rem 1.15rem 1.15rem; display: flex; flex-direction: column; gap: .5rem; }
+  .topo h3 { font-size: 1.08rem; }
+  .topo .aka { font-family: var(--mono); font-size: .72rem; color: var(--faint); letter-spacing: .02em; margin-top: -.15rem; }
+  .topo p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .topo p .say { color: var(--fg); font-style: italic; }
+  .topo .gear { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+  .topo .gear span { color: var(--faint); }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .1rem; }
+  .chip {
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .03em; padding: .2rem .5rem;
+    border-radius: 999px; font-weight: 600; border: 1px solid currentColor;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .chip.warm{color:var(--f-warm)} .chip.scream{color:var(--f-scream)} .chip.acid{color:var(--f-acid)}
+  .chip.vocal{color:var(--f-vocal)} .chip.reso{color:var(--f-reso)} .chip.glass{color:var(--f-glass)}
+  .chip.dirt{color:var(--f-dirt)} .chip.motion{color:var(--f-motion)} .chip.dark{color:var(--f-dark)}
+
+  /* ---------- vocabulary families ---------- */
+  .vocab { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap: 1rem; }
+  .fam {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--panel);
+    padding: 1.1rem 1.2rem; box-shadow: var(--shadow); border-left: 4px solid var(--fc);
+    display: flex; flex-direction: column; gap: .55rem;
+  }
+  .fam h3 { font-size: 1rem; color: var(--fc); font-family: var(--mono); letter-spacing: .01em; }
+  .fam .words { font-size: .95rem; line-height: 1.5; color: var(--fg); font-weight: 500; }
+  .fam .say { font-size: .88rem; color: var(--muted); font-style: italic; }
+  .fam .cause { font-size: .85rem; color: var(--muted); }
+  .fam .cause b { color: var(--fg); font-weight: 600; }
+  .fam[data-f="warm"]{--fc:var(--f-warm)} .fam[data-f="scream"]{--fc:var(--f-scream)}
+  .fam[data-f="acid"]{--fc:var(--f-acid)} .fam[data-f="vocal"]{--fc:var(--f-vocal)}
+  .fam[data-f="reso"]{--fc:var(--f-reso)} .fam[data-f="glass"]{--fc:var(--f-glass)}
+  .fam[data-f="dirt"]{--fc:var(--f-dirt)} .fam[data-f="motion"]{--fc:var(--f-motion)}
+  .fam[data-f="dark"]{--fc:var(--f-dark)}
+
+  /* ---------- comparison framings ---------- */
+  .versus { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1rem; }
+  .vs {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--panel);
+    padding: 1.05rem 1.15rem; box-shadow: var(--shadow);
+  }
+  .vs .pair { font-family: var(--mono); font-weight: 700; font-size: 1rem; margin-bottom: .35rem; }
+  .vs .pair .a { color: var(--accent); }
+  .vs .pair .b { color: var(--f-glass); }
+  .vs .pair .x { color: var(--faint); margin: 0 .3rem; }
+  .vs p { margin: 0; font-size: .9rem; color: var(--muted); }
+
+  /* ---------- genre playbook ---------- */
+  .play h3 { font-size: 1.05rem; line-height: 1.2; }
+  .play .filt { font-family: var(--mono); font-size: .72rem; color: var(--f-reso); letter-spacing: .02em; }
+  .play p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .play .recipe { white-space: pre-line; }
+  .play .words {
+    font-family: var(--mono); font-size: .72rem; color: var(--faint); letter-spacing: .01em; line-height: 1.5;
+  }
+  .play .words b { color: var(--accent); font-weight: 600; }
+
+  /* ---------- EJ line map ---------- */
+  .ej {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.05rem 1.2rem 1.15rem; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: .5rem;
+    border-top: 3px solid var(--ec);
+  }
+  .ej h3 { font-family: var(--mono); font-size: 1rem; color: var(--fg); }
+  .ej .lineage { font-size: .82rem; color: var(--muted); }
+  .ej .lineage b { color: var(--ec); font-weight: 600; }
+  .ej .row2 { font-size: .85rem; color: var(--muted); }
+  .ej .row2 .k {
+    font-family: var(--mono); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--faint); display: block; margin-bottom: .1rem;
+  }
+  .ej .presets { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .1rem; }
+  .ej .preset {
+    font-family: var(--mono); font-size: .68rem; padding: .2rem .5rem; border-radius: 6px;
+    background: color-mix(in srgb, var(--ec) 12%, transparent); color: var(--ec);
+    border: 1px solid color-mix(in srgb, var(--ec) 35%, transparent); font-weight: 600;
+  }
+  .ej[data-c="warm"]{--ec:var(--f-warm)} .ej[data-c="scream"]{--ec:var(--f-scream)}
+  .ej[data-c="acid"]{--ec:var(--f-acid)} .ej[data-c="vocal"]{--ec:var(--f-vocal)}
+  .ej[data-c="reso"]{--ec:var(--f-reso)} .ej[data-c="glass"]{--ec:var(--f-glass)}
+  .ej[data-c="dirt"]{--ec:var(--f-dirt)} .ej[data-c="motion"]{--ec:var(--f-motion)}
+
+  /* ---------- eurorack module atlas ---------- */
+  .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: .85rem; }
+  .mod {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 11px;
+    padding: .95rem 1.05rem 1rem; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: .4rem; border-left: 3px solid var(--mc);
+  }
+  .mod .mhead { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+  .mod h3 { font-size: 1rem; line-height: 1.15; }
+  .mod .maker { font-family: var(--mono); font-size: .66rem; letter-spacing: .04em; color: var(--faint); text-transform: uppercase; white-space: nowrap; }
+  .mod .kind {
+    font-family: var(--mono); font-size: .64rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--mc); font-weight: 600;
+  }
+  .mod p { margin: 0; font-size: .86rem; color: var(--muted); }
+  .mod p .say { color: var(--fg); font-style: italic; }
+  .mod .feat { font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-top: .1rem; }
+  .mod .feat span { color: var(--faint); }
+  .mod[data-c="glass"]{--mc:var(--f-glass)} .mod[data-c="dirt"]{--mc:var(--f-dirt)}
+  .mod[data-c="scream"]{--mc:var(--f-scream)} .mod[data-c="warm"]{--mc:var(--f-warm)}
+  .mod[data-c="reso"]{--mc:var(--f-reso)} .mod[data-c="vocal"]{--mc:var(--f-vocal)}
+  .mod[data-c="motion"]{--mc:var(--f-motion)} .mod[data-c="acid"]{--mc:var(--f-acid)}
+
+  /* ---------- reference blocks ---------- */
+  .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  @media (max-width: 780px){ .ref-grid { grid-template-columns: 1fr; } }
+  .ref-card { border: 1px solid var(--border); border-radius: 12px; background: var(--panel); padding: 1.1rem 1.25rem; }
+  .ref-card h3 { font-family: var(--mono); font-size: .95rem; margin-bottom: .7rem; }
+  .deflist { display: grid; gap: .5rem; }
+  .deflist .row { display: grid; grid-template-columns: 92px 1fr; gap: .7rem; align-items: baseline; }
+  .deflist dt { font-family: var(--mono); font-size: .78rem; color: var(--accent); font-weight: 600; }
+  .deflist dd { margin: 0; font-size: .88rem; color: var(--muted); }
+
+  .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; min-width: 520px; }
+  thead th {
+    font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+    text-align: left; color: var(--faint); padding: .7rem .9rem; background: var(--panel-2);
+    border-bottom: 1px solid var(--border-2); position: sticky; top: 0;
+  }
+  tbody td { padding: .6rem .9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody td:first-child { font-weight: 600; color: var(--fg); }
+  tbody td.cause { color: var(--muted); }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--border); padding: 2.5rem 0 3.5rem; color: var(--muted); font-size: .9rem; }
+  footer h3 { font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: .8rem; }
+  .src-cols { columns: 2; column-gap: 2rem; }
+  @media (max-width: 620px){ .src-cols { columns: 1; } }
+  .src-cols a { display: block; margin-bottom: .35rem; font-size: .82rem; word-break: break-word; }
+  .note {
+    border-left: 3px solid var(--accent-fill); background: var(--panel); border-radius: 0 8px 8px 0;
+    padding: .7rem 1rem; margin-top: 1.4rem; font-size: .85rem; color: var(--muted);
+  }
+</style>
+
+<a class="skip" href="#techniques">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="dot"></span> EJ · Filter Field Guide</div>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#techniques">Techniques</a>
+      <a href="#topologies">Topologies</a>
+      <a href="#modules">Modules</a>
+      <a href="#vocabulary">Vocabulary</a>
+      <a href="#versus">Comparisons</a>
+      <a href="#playbook">Playbook</a>
+      <a href="#ejline">EJ Line</a>
+      <a href="#reference">Reference</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top:0">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Internal reference · how people talk about filters</div>
+        <h1>The resonant <span class="peakword">peak</span> is where the fun lives.</h1>
+        <p class="lede">Topology, sound, and the words the community actually uses — pulled together from industry writeups, Eurorack deep-dives, Reddit, forums and manufacturer copy.</p>
+        <div class="hero-meta">
+          <div class="stat"><b>11</b><span>Topologies</span></div>
+          <div class="stat"><b>9</b><span>Sound families</span></div>
+          <div class="stat"><b>10</b><span>Genre recipes</span></div>
+          <div class="stat"><b>8</b><span>Techniques</span></div>
+        </div>
+      </div>
+      <div class="scope">
+        <span class="rlabel tl">Magnitude · dB</span>
+        <span class="rlabel br">Frequency · log</span>
+        <canvas id="hero-scope" aria-label="An animated filter frequency-response curve sweeping its cutoff, with a rising resonant peak."></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO READ ============ -->
+  <section id="lenses" style="border-top:1px solid var(--border)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Three stacked layers</div>
+        <h2>A filter's character comes from three things at once</h2>
+        <div class="prose muted">Two 24&nbsp;dB/oct lowpass filters can sound nothing alike. The band it passes and how steeply it cuts are only the setup — the <em>personality</em> is in how the actual circuit behaves at resonance and under overdrive. Read every filter through these three lenses.</div>
+      </div>
+      <div class="ref-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="ref-card"><h3>1 · Response</h3><p class="muted" style="margin:0;font-size:.9rem">Which band survives — lowpass, highpass, bandpass, notch, allpass, comb. Sets the <em>job</em>.</p></div>
+        <div class="ref-card"><h3>2 · Slope</h3><p class="muted" style="margin:0;font-size:.9rem">How hard it cuts — 6/12/18/24&nbsp;dB per octave. Gentle &amp; airy vs. thick &amp; decisive.</p></div>
+        <div class="ref-card"><h3>3 · Topology</h3><p class="muted" style="margin:0;font-size:.9rem">How the electronics distort and resonate. This is where "the Moog sound" or "the acid squelch" actually lives.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECHNIQUES ============ -->
+  <section id="techniques">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" style="color:var(--peak)">Where a filter stops being an EQ and becomes an instrument</div>
+        <h2>Creative combinations &amp; the loud, fun stuff</h2>
+        <div class="prose muted">The techniques people reach for when they want a filter to <em>scream, ping, howl and sing</em> — not just tame a signal.</div>
+      </div>
+      <div class="tech-grid">
+
+        <div class="tech flag">
+          <span class="tag-hot">The scream</span>
+          <div class="tnum">01 · noise → resonant peak</div>
+          <h3>Noise at the resonance peak</h3>
+          <p>Set resonance right at or just below self-oscillation and feed <b>white noise</b> in. The high-Q peak grabs a narrow band and amplifies it toward screaming level — the noise keeps re-exciting the peak so it hisses and shrieks instead of settling into a pure tone.</p>
+          <div class="recipe">noise → LPF · <b>res ≈ 95%</b> · sweep cutoff + modulate pitch → vocal / animal / <b>howl</b></div>
+        </div>
+
+        <div class="tech">
+          <div class="tnum">02 · res past threshold</div>
+          <h3>Self-oscillation as an oscillator</h3>
+          <p>Push resonance past the threshold and the filter feeds back into a near-pure sine at the cutoff frequency — a built-in tone source. Key-track it and you can <span class="say">play the filter</span> melodically.</p>
+          <div class="recipe">res &gt; 100% · <b>key-track cutoff</b> → tuned sine you can perform</div>
+        </div>
+
+        <div class="tech">
+          <div class="tnum">03 · impulse → high-Q ring</div>
+          <h3>Pinging (instant percussion)</h3>
+          <p>A trigger or short envelope is a burst of energy at all frequencies. Shock-excite a high-Q filter and it rings at its cutoff and decays like a struck object. Pitch follows cutoff, so sequence it for melodic drums.</p>
+          <div class="recipe">gate → <b>bandpass, high res</b> → low = 808 kick · mid = tom/bongo · +noise burst = snare</div>
+        </div>
+
+        <div class="tech">
+          <div class="tnum">04 · audio-rate cutoff mod</div>
+          <h3>Filter FM</h3>
+          <p>Modulate cutoff with a <em>second audio-rate oscillator</em>. Consonant intervals thicken like distortion; dissonant intervals give ring-mod, bell and metallic tones — fizzier and more organic than oscillator FM.</p>
+          <div class="recipe">osc B (audio rate) → <b>cutoff CV</b> → inharmonic / raspy / gnarly</div>
+        </div>
+
+        <div class="tech">
+          <div class="tnum">05 · output → input</div>
+          <h3>Feedback &amp; resonance-into-distortion</h3>
+          <p>Route the filter output back to its input for extra grit, above-unity gain and unstable howl — <span class="say">"gnarly and fried-bacon-y."</span> Run a resonant peak into a distortion or wavefolder to turn the singing tone into a screaming lead.</p>
+          <div class="recipe">out → drive → in · or resonant peak → <b>wavefolder</b></div>
+        </div>
+
+        <div class="tech">
+          <div class="tnum">06 · serial &amp; parallel</div>
+          <h3>Stacking filters</h3>
+          <p>Two 24&nbsp;dB lowpasses in series = a 48&nbsp;dB/oct wall. LPF→HPF in series = bandpass. Several fixed bandpasses in <em>parallel</em> = a formant/vowel bank or resonant-body effect.</p>
+          <div class="recipe">LP→LP = <b>steeper</b> · LP→HP = bandpass · BP‖BP‖BP = <b>vowels</b></div>
+        </div>
+
+        <div class="tech">
+          <div class="tnum">07 · animate it</div>
+          <h3>Key-track &amp; envelope the motion</h3>
+          <p>Filters come alive when animated. Fast env on cutoff = bright-attack/dark-tail pluck. Envelope the <em>resonance</em> too and the peak blooms then settles — a vocal swell. Sequenced cutoff + accent = the TB-303 template.</p>
+          <div class="recipe">fast env → cutoff · <b>env → resonance</b> · glide + accent = acid</div>
+        </div>
+
+        <div class="tech">
+          <div class="tnum">08 · order matters</div>
+          <h3>Overdrive before vs. after</h3>
+          <p>Distort <em>then</em> filter to smooth out fizz; filter <em>then</em> distort to add controlled harmonic edge to a resonant peak. Much of the Polivoks aggression is really its overdriven VCA feeding the filter.</p>
+          <div class="recipe">drive→filter = <b>tamed</b> · filter→drive = <b>edge on the peak</b></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOPOLOGY ATLAS ============ -->
+  <section id="topologies">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">The atlas · design → sound → lore</div>
+        <h2>Eleven circuit topologies and what each one sounds like</h2>
+        <div class="prose muted">Each mini-plot is drawn from the filter's real character — slope, resonance behavior and drive. The chips are the words people reach for.</div>
+      </div>
+      <div class="atlas" id="atlas"></div>
+    </div>
+  </section>
+
+  <!-- ============ EURORACK MODULE ATLAS ============ -->
+  <section id="modules">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Where the deep-divers live · modern hardware</div>
+        <h2>The Eurorack &amp; boutique atlas</h2>
+        <div class="prose muted">Modern module makers pushed filters far past LP/BP/HP — into wavefolders, spectral resonators, vocoders, thru-zero FM and vactrol "pings." The community sorts them along a few axes: <b style="color:var(--f-glass)">clean/hifi</b> vs. <b style="color:var(--f-dirt)">dirty/mean</b>, <b>versatile</b> vs. <b>characterful</b>, and by trick — <span style="color:var(--f-vocal)">spectral/formant</span>, <span style="color:var(--f-motion)">vactrol/ping</span>, <span style="color:var(--f-glass)">stereo</span>, <span style="color:var(--f-dirt)">built-in drive</span>.</div>
+      </div>
+      <div class="mod-grid" id="modules-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ VOCABULARY ============ -->
+  <section id="vocabulary">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">How people actually describe the sound</div>
+        <h2>The descriptor families — and what causes each</h2>
+        <div class="prose muted">Harvested from Reddit, Gearspace, MOD Wiggler, KVR, YouTube and manufacturer copy. One thing recurs everywhere: people describe filters in <em>motion</em> — resonance being turned up, cutoff being swept, the circuit being driven. The verbs matter as much as the adjectives.</div>
+      </div>
+      <div class="vocab" id="vocab"></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARISONS ============ -->
+  <section id="versus">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">The shorthand oppositions</div>
+        <h2>The "versus" framings people reach for</h2>
+        <div class="prose muted">Almost all filter talk is structured by a handful of comparisons. These are the ones worth knowing by heart.</div>
+      </div>
+      <div class="versus" id="versus"></div>
+    </div>
+  </section>
+
+  <!-- ============ GENRE PLAYBOOK ============ -->
+  <section id="playbook">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">How the filter actually gets used</div>
+        <h2>The genre playbook — recipes producers reach for</h2>
+        <div class="prose muted">The same handful of moves — <em>envelope on cutoff, LFO on cutoff, resonance into drive</em> — read completely differently depending on the source and rate. Here's how ten scenes deploy them, with starting-point recipes. Knob values are directional, not gospel.</div>
+      </div>
+      <div class="tech-grid" id="playbook-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ EJ LINE MAP ============ -->
+  <section id="ejline">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" style="color:var(--f-reso)">Turning the research into product</div>
+        <h2>For the EJ line — where this maps onto our plugins</h2>
+        <div class="prose muted">The filter &amp; filter-adjacent effects already shipping in ElectroJam Effects, each tied to its lineage, the words that sell it, a creative feature worth exposing, and preset names drawn straight from the community's vocabulary.</div>
+      </div>
+      <div class="atlas" id="ejmap"></div>
+      <div class="note" style="border-left-color:var(--f-reso)">The recurring product insight from every angle of this research: <b>model the overdrive inside the resonance path, not just as a post-effect</b> — the acid squelch, the MS-20 scream and the French-house filter sweep all live in how resonance and drive interact. And the universal move across all ten genres is <b>modulation routed to cutoff</b>; what changes is only the source and its rate.</div>
+    </div>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <section id="reference">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Quick reference</div>
+        <h2>Response types, slopes &amp; the descriptor → cause map</h2>
+      </div>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h3>Response types</h3>
+          <div class="deflist">
+            <div class="row"><dt>Lowpass</dt><dd>Darker, warmer, muffled as you close it. The workhorse.</dd></div>
+            <div class="row"><dt>Highpass</dt><dd>Thinner, "telephone," clears mud; tension on a rising sweep.</dd></div>
+            <div class="row"><dt>Bandpass</dt><dd>Nasal, honky, boxy, radio — cuts through without owning lows or highs.</dd></div>
+            <div class="row"><dt>Notch</dt><dd>Subtle hollow slice; swept, it phaser-like moves.</dd></div>
+            <div class="row"><dt>Allpass</dt><dd>Only shifts phase — inaudible alone; summed with dry = a phaser.</dd></div>
+            <div class="row"><dt>Comb</dt><dd>Metallic, hollow, ringing; the basis of flanging &amp; string models.</dd></div>
+            <div class="row"><dt>Formant</dt><dd>Parallel bandpasses at vowel frequencies → talking / singing synth.</dd></div>
+            <div class="row"><dt>LP&nbsp;Gate</dt><dd>Filter + VCA together — louder = brighter. Plucky, woody, organic.</dd></div>
+          </div>
+        </div>
+        <div class="ref-card">
+          <h3>Slope — each pole is 6&nbsp;dB/oct</h3>
+          <div class="deflist">
+            <div class="row"><dt>6&nbsp;dB · 1p</dt><dd>Barely a filter — airy, open, thin. Tone-tilt / the MS-20 HP half.</dd></div>
+            <div class="row"><dt>12&nbsp;dB · 2p</dt><dd>"Warm, comforting ARP/Oberheim." Rounder, open on top, lets life through.</dd></div>
+            <div class="row"><dt>18&nbsp;dB · 3p</dt><dd>The TB-303 slope. Tight but keeps some upper buzz — part of the squelch.</dd></div>
+            <div class="row"><dt>24&nbsp;dB · 4p</dt><dd>"Juicy Moog &amp; Roland." Steep, thick, fat, dark, authoritative.</dd></div>
+          </div>
+          <p class="muted" style="font-size:.84rem;margin:.9rem 0 0">Rule of thumb: more poles = darker, thicker, more aggressive when swept. Fewer poles = airier and more transparent. But topology matters as much as slope.</p>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--mono);font-size:.95rem;margin:2rem 0 .8rem">Descriptor → cause</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>They say…</th><th>…because</th></tr></thead>
+          <tbody>
+            <tr><td>warm, round, mellow</td><td class="cause">LP rolloff of upper harmonics + soft saturation</td></tr>
+            <tr><td>fat, phat, thick</td><td class="cause">Resonant low-mid bump + mild drive</td></tr>
+            <tr><td>creamy, buttery, silky</td><td class="cause">Smooth rolloff + soft clipping + zipper-free sweeps</td></tr>
+            <tr><td>squelchy, rubbery, wet</td><td class="cause">Resonant LP + fast cutoff envelope + glide/accent (acid)</td></tr>
+            <tr><td>liquid, gooey, bubbly</td><td class="cause">Moderate resonance + a smooth cutoff LFO/envelope</td></tr>
+            <tr><td>vocal, throaty, wah, nasal</td><td class="cause">High-Q peak(s) at formant/mid frequencies, swept</td></tr>
+            <tr><td>whistling, singing, ping, howl</td><td class="cause">Resonance at/near self-oscillation (a transient = a ping)</td></tr>
+            <tr><td>screaming, biting, howling</td><td class="cause">Near-self-oscillating peak driven/overdriven (MS-20 type)</td></tr>
+            <tr><td>gritty, crunchy, fried, filthy</td><td class="cause">Distortion / feedback / overloaded resonance</td></tr>
+            <tr><td>glassy, sparkly, airy</td><td class="cause">High cutoff + a high-frequency resonant peak</td></tr>
+            <tr><td>dark, muffled, muddy, dull</td><td class="cause">Low cutoff / excess low-mid energy left in</td></tr>
+            <tr><td>sweeping, breathing, evolving</td><td class="cause">Slow cutoff modulation (LFO / envelope / automation)</td></tr>
+            <tr><td>wobble, warble</td><td class="cause">Fast or audio-rate LFO on cutoff</td></tr>
+            <tr><td>morphing</td><td class="cause">Crossfading the filter mode (LP ↔ notch ↔ HP)</td></tr>
+            <tr><td>harsh, brittle, clinical</td><td class="cause">Digital filter, especially with high resonance</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>Sources — the deep-dive trail</h3>
+    <div class="src-cols">
+      <a href="https://reverb.com/news/a-guide-to-synth-filter-types-ladders-steiner-parkers-and-more">Reverb — Guide to Synth Filter Types</a>
+      <a href="https://www.attackmagazine.com/technique/tutorials/whats-up-with-filters-a-practical-guide-to-synthesizer-tone-control/">Attack Magazine — What's Up With Filters</a>
+      <a href="https://www.soundonsound.com/techniques/synth-school-part-2">Sound on Sound — Synth School Pt.2 (noise → scream)</a>
+      <a href="https://www.soundonsound.com/reviews/moog-ladder">Sound on Sound — Moog The Ladder</a>
+      <a href="https://www.perfectcircuit.com/signal/learning-synthesis-filters">Perfect Circuit — Learning Synthesis: Filters</a>
+      <a href="https://www.perfectcircuit.com/signal/modular-synthesizer-filter-pinging">Perfect Circuit — Filter Pinging</a>
+      <a href="https://www.perfectcircuit.com/signal/what-is-a-lowpass-gate">Perfect Circuit — What is a Lowpass Gate?</a>
+      <a href="https://frap.tools/ping-and-ring-filters-lets-shed-some-light/">Frap Tools — Ping &amp; Ring Filters</a>
+      <a href="https://www.modwiggler.com/forum/viewtopic.php?p=4477413">MOD Wiggler — Squelchy/Screamy Acid Filters</a>
+      <a href="https://www.modwiggler.com/forum/viewtopic.php?t=268085">MOD Wiggler — Filter FM</a>
+      <a href="https://www.modwiggler.com/forum/viewtopic.php?t=20180">MOD Wiggler — Serial/parallel filtering</a>
+      <a href="https://gearspace.com/board/electronic-music-instruments-and-electronic-music-production/1459856-sherman-filterbank-how-i-learned-stop-worrying-love-bomb.html">Gearspace — Sherman Filterbank</a>
+      <a href="https://u-he.com/products/diva/">u-he — Diva (Bite/ladder models)</a>
+      <a href="https://articles.roland.com/beyond-acid-pushing-the-tb-303-into-new-sonic-territory/">Roland — Beyond Acid (TB-303)</a>
+      <a href="https://articles.roland.com/acid-tracks-by-phuture/">Roland — "Acid Tracks" by Phuture</a>
+      <a href="https://rosensound.com/pages/cem-ssm-chips-in-synthesizers">Rosen Sound — CEM &amp; SSM chips</a>
+      <a href="https://electricdruid.net/cem3320-filter-designs/">Electric Druid — CEM3320 designs</a>
+      <a href="https://lame.buanzo.org/eurorack_blog/semsvf-the-creamy-and-silky-king-of-eurorack-filters.html">Buanzo — SEM/SVF, "creamy &amp; silky king"</a>
+      <a href="https://www.soundonsound.com/reviews/formanta-polivoks-synthesizer">Sound on Sound — Formanta Polivoks</a>
+      <a href="https://kassu2000.blogspot.com/2019/07/ks-20-filter.html">Kassutronics — KS-20 (MS-20) filter</a>
+      <a href="https://www.dafx.de/paper-archive/2022/papers/DAFx20in22_paper_34.pdf">DAFx — Virtual Analog EDP Wasp VCF (PDF)</a>
+      <a href="https://dafx.de/paper-archive/2013/papers/44.dafx2013_submission_56.pdf">DAFx — Digital Model of the Buchla LPG (PDF)</a>
+      <a href="https://www.timstinchcombe.co.uk/synth/Moog_ladder_tf.pdf">Tim Stinchcombe — Moog Ladder analysis (PDF)</a>
+      <a href="https://en.wikipedia.org/wiki/Karplus%E2%80%93Strong_string_synthesis">Wikipedia — Karplus–Strong</a>
+      <a href="https://www.kvraudio.com/forum/viewtopic.php?t=396440">KVR — Zero-Delay-Feedback / TPT filters</a>
+      <a href="https://reverb.com/news/the-basics-of-east-coast-and-west-coast-synthesis">Reverb — East &amp; West Coast Synthesis</a>
+      <a href="https://pichenettes.github.io/mutable-instruments-documentation/modules/blades/">Mutable Instruments — Blades docs</a>
+      <a href="https://sdiy.info/wiki/Ping_a_filter">SDIY Wiki — Ping a filter</a>
+      <a href="https://pichenettes.github.io/mutable-instruments-documentation/modules/ripples_2020/">Mutable — Ripples (liquid filter) docs</a>
+      <a href="https://www.whimsicalraps.com/products/sisters">Mannequins — Three Sisters</a>
+      <a href="https://www.rossum-electro.com/products/morpheus/">Rossum — Morpheus (Z-plane)</a>
+      <a href="https://joranalogue.com/products/filter-8">Joranalogue — Filter 8</a>
+      <a href="https://frap.tools/products/fumana/">Frap Tools — Fumana (spectral)</a>
+      <a href="http://www.verboselectronics.com/modules/bark-filter-processor">Verbos — Bark Filter Processor</a>
+      <a href="https://doepfer.de/a124.htm">Doepfer — A-124 Wasp Filter</a>
+      <a href="https://www.soundonsound.com/reviews/sherman-filterbank-2-compact">Sound on Sound — Sherman Filterbank 2</a>
+      <a href="https://www.attackmagazine.com/technique/beat-dissected/basic-channel-style-dub-techno/">Attack Magazine — Basic Channel-style dub techno</a>
+      <a href="https://www.musicradar.com/how-to/how-to-create-a-tearing-neurofunk-dnb-reese-sound-in-xfer-records-serum">MusicRadar — Tearing neurofunk Reese</a>
+      <a href="https://www.presetdrive.com/dubstep-bass-serum/">Preset Drive — Dubstep bass in Serum</a>
+      <a href="https://noiseengineering.us/blogs/loquelic-literitas-the-blog/getting-started-lowpass-gates/">Noise Engineering — Getting started with LPGs</a>
+      <a href="https://blog.native-instruments.com/french-house-music/">Native Instruments — French house</a>
+    </div>
+    <div class="note">Compiled for ElectroJam Effects from three parallel research passes — filter topology &amp; sound, the sound-descriptor vocabulary, and topology reputation/lore. Major forums (Gearspace, MOD Wiggler, KVR) and several article sites block automated fetching, so their quotes are paraphrased from indexed snippets rather than verbatim; every URL is included above to open directly.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+  // ---- shared response-curve math (log-freq across width) ----
+  // opts: type lp|hp|bp|notch, poles, res 0..1, drive 0..1, fc 0..1 (position)
+  function magDb(x, o) {
+    var oct = 10;                    // ~10 octaves across the plot
+    var slope = (o.poles||4) * 6;    // dB/oct
+    var fc = o.fc==null ? 0.52 : o.fc;
+    var d = (x - fc) * oct;          // octaves past cutoff (signed)
+    var m = 0, bw = 0.85;
+    if (o.type === 'hp') {
+      if (x < fc) m -= slope * (fc - x) * oct;
+    } else if (o.type === 'bp') {
+      m -= slope * Math.abs(d) * 0.6;
+    } else if (o.type === 'notch') {
+      m -= 26 * Math.exp(-Math.pow(d/0.5,2));
+    } else { // lp
+      if (x > fc) m -= slope * d;
+    }
+    if (o.type !== 'notch') {
+      var peak = 22 * (o.res||0);
+      m += peak * Math.exp(-Math.pow(d/bw,2));
+    }
+    return m;
+  }
+
+  function drawCurve(ctx, w, h, o) {
+    var top = 20, bot = -46;         // dB window
+    function y(db){ db = Math.max(bot, Math.min(top, db)); return h - (db - bot)/(top - bot) * h; }
+    // grid
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
+    for (var gx=0; gx<=6; gx++){ var px=gx/6*w; ctx.beginPath(); ctx.moveTo(px,0); ctx.lineTo(px,h); ctx.stroke(); }
+    for (var gy=0; gy<=4; gy++){ var py=gy/4*h; ctx.beginPath(); ctx.moveTo(0,py); ctx.lineTo(w,py); ctx.stroke(); }
+    // 0 dB baseline
+    ctx.strokeStyle = css('--border-2'); ctx.setLineDash([3,4]);
+    ctx.beginPath(); ctx.moveTo(0,y(0)); ctx.lineTo(w,y(0)); ctx.stroke(); ctx.setLineDash([]);
+    // curve points
+    var pts = [], N = Math.max(120, w);
+    for (var i=0;i<=N;i++){ var x=i/N; pts.push([x*w, y(magDb(x,o))]); }
+    // glow fill under curve
+    var accent = o.color || css('--accent-fill');
+    var grad = ctx.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0, css('--curve-glow')); grad.addColorStop(1, 'transparent');
+    ctx.beginPath(); ctx.moveTo(0,h);
+    for (var p=0;p<pts.length;p++){ ctx.lineTo(pts[p][0], pts[p][1]); }
+    ctx.lineTo(w,h); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
+    // drive → faint doubled undercurve for a "thicker" look
+    if (o.drive) {
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]+2.5);
+      for (var q=1;q<pts.length;q++){ ctx.lineTo(pts[q][0], pts[q][1]+2.5); }
+      ctx.strokeStyle = accent; ctx.globalAlpha = 0.25*o.drive; ctx.lineWidth = 2.5; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    // main stroke
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var r=1;r<pts.length;r++){ ctx.lineTo(pts[r][0], pts[r][1]); }
+    ctx.strokeStyle = accent; ctx.lineWidth = o.big ? 2.4 : 1.8;
+    ctx.lineJoin = 'round'; ctx.stroke();
+    // mark the resonant peak
+    if ((o.res||0) > 0.35 && o.type!=='notch') {
+      var pk = o.type==='hp' ? o.fc : (o.fc==null?0.52:o.fc);
+      var pkx = pk*w, pky = y(magDb(pk,o));
+      ctx.beginPath(); ctx.arc(pkx, pky, o.big?4:3, 0, 7); ctx.fillStyle = css('--peak'); ctx.fill();
+    }
+  }
+
+  function fit(canvas) {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var r = canvas.getBoundingClientRect();
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    return { ctx: ctx, w: r.width, h: r.height };
+  }
+
+  // ---- hero animated scope ----
+  var hero = document.getElementById('hero-scope');
+  var heroState = null;
+  function heroSetup(){ heroState = fit(hero); }
+  heroSetup();
+  var t = 0;
+  function heroFrame(){
+    if (!heroState) return;
+    t += 0.008;
+    var fc = 0.5 + 0.22*Math.sin(t);
+    var res = 0.72 + 0.24*Math.sin(t*0.7 + 1);
+    drawCurve(heroState.ctx, heroState.w, heroState.h,
+      { type:'lp', poles:4, res:res, drive:0.6, fc:fc, big:true });
+    if (!reduce) requestAnimationFrame(heroFrame);
+  }
+  if (reduce) {
+    drawCurve(heroState.ctx, heroState.w, heroState.h, { type:'lp', poles:4, res:0.85, drive:0.6, fc:0.5, big:true });
+  } else {
+    requestAnimationFrame(heroFrame);
+  }
+
+  // ---- topology data ----
+  var TOPO = [
+    { name:'Transistor ladder', aka:'Moog · 24 dB', plot:{type:'lp',poles:4,res:0.8,drive:0.55,fc:0.5},
+      say:'Fat, warm, round, creamy, liquid', osc:true,
+      desc:'The definition of "the Moog sound." Smooth, controlled transistor saturation and a strong singing peak — the reference every ladder emulation chases. Classic quirk: bass thins as resonance climbs.',
+      gear:'Minimoog · Sub 37 · Voyager', chips:[['Fat','warm'],['Creamy','warm'],['Punchy bass','dark']] },
+    { name:'Diode ladder', aka:'TB-303 / EMS · 18–24 dB', plot:{type:'lp',poles:3,res:0.9,drive:0.7,fc:0.48},
+      say:'Dirty, gritty, squelchy, acid', osc:true,
+      desc:'Same ladder idea, diodes instead of transistor buffering — stages bleed into each other, so the resonance is sharper and more non-linear. The 303\'s squelch and bite is the sound of acid house, built on "misuse."',
+      gear:'TB-303 · TD-3 · EMS Synthi', chips:[['Squelchy','acid'],['Liquid','acid'],['Biting','scream']] },
+    { name:'Sallen-Key', aka:'Korg MS-20 · 12 dB', plot:{type:'lp',poles:2,res:0.98,drive:0.85,fc:0.5},
+      say:'Raw, screaming, aggressive, gnarly', osc:true,
+      desc:'The "heavy-metal guitar pedal" of filters. The Korg-35 chip pushes a calm 12 dB lowpass "into screaming fits of rage" at high resonance — and keeps a gnarly low-end boost that makes it a bass monster.',
+      gear:'Korg MS-20 · Korgasmatron', chips:[['Screaming','scream'],['Gnarly','dirt'],['Growling','scream']] },
+    { name:'State-variable / SEM', aka:'Oberheim · 12 dB', plot:{type:'bp',poles:2,res:0.45,drive:0.2,fc:0.5},
+      say:'Smooth, silky, open, versatile', osc:false,
+      desc:'Simultaneous LP / BP / HP from one circuit, plus a knob that sweeps continuously LP → notch → HP. "Creamy and silky," made of cherries and cream. The classic SEM doesn\'t self-oscillate — gentle and musical.',
+      gear:'Oberheim SEM · Two-Voice', chips:[['Creamy','warm'],['Morphing','motion'],['Open','glass']] },
+    { name:'OTA / Curtis / CEM · SSM', aka:'80s poly · 4 or 2 pole', plot:{type:'lp',poles:4,res:0.6,drive:0.35,fc:0.55},
+      say:'Clean, punchy, tight, lush', osc:true,
+      desc:'The chips behind every 80s polysynth. Community split: SSM = "warmer, lusher, buttery"; Curtis/CEM = "punchier, tighter, snappy, stable." The Prophet-5 Rev4 literally puts both on a switch.',
+      gear:'Prophet-5 · OB-8 · Pro-One', chips:[['Punchy','dirt'],['Lush','warm'],['Cutting','glass']] },
+    { name:'Steiner-Parker', aka:'Synthacon · 12 dB', plot:{type:'bp',poles:2,res:0.7,drive:0.6,fc:0.5},
+      say:'Vocal, punchy, buzzy, no bass loss', osc:true,
+      desc:'The offbeat multimode alternative to the ladder. Self-oscillates like a Minimoog but with opposite polarity, so it keeps its low end at high resonance. Arturia\'s "Brute Factor" feedback made it famous again.',
+      gear:'Synthacon · Arturia MiniBrute', chips:[['Buzzy','dirt'],['Vocal','vocal'],['Aggressive','scream']] },
+    { name:'Polivoks', aka:'Soviet · 12 dB', plot:{type:'lp',poles:2,res:1.0,drive:1.0,fc:0.46},
+      say:'Harsh, brutal, raw, distorted', osc:true,
+      desc:'The nastiest of the classics — "even more extreme than the MS-20." An unconventional design (famously built without a single capacitor) whose "flaws" became its cult. Everything becomes abrasive when resonance is cranked.',
+      gear:'Polivoks · Atomika · Erica VCF', chips:[['Brutal','scream'],['Nasty','scream'],['Raw','dirt']] },
+    { name:'EDP Wasp', aka:'CMOS · state-variable', plot:{type:'lp',poles:2,res:0.85,drive:0.95,fc:0.52},
+      say:'Dirty, buzzy, filthy, in-your-face', osc:true,
+      desc:'Built from CMOS digital inverters "abused" as op-amps — the distortion is baked into the filtering itself. "Buzzes and growls like a jar full of bees." Grit as a feature, born of an ultra-cheap late-70s synth.',
+      gear:'EDP Wasp · Doepfer A-124', chips:[['Filthy','dirt'],['Buzzy','dirt'],['Biting','scream']] },
+    { name:'Vactrol Low-Pass Gate', aka:'Buchla · West Coast', plot:{type:'lp',poles:2,res:0.15,drive:0.1,fc:0.42},
+      say:'Plucky, woody, bubbly, organic', osc:false,
+      desc:'Filter and VCA in one, via a vactrol whose glow decays slowly — louder is brighter, like an acoustic body. Feed it a trigger and you get the famous "Buchla bongo" ping: fast attack, natural woody decay.',
+      gear:'Buchla 292 · Optomix · Rings-adj.', chips:[['Plucky','motion'],['Woody','warm'],['Organic','motion']] },
+    { name:'Comb / Karplus-Strong', aka:'delay + feedback', plot:{type:'notch',poles:2,res:0,drive:0.2,fc:0.5},
+      say:'Metallic, hollow → plucked string', osc:true,
+      desc:'A short delay with feedback is a comb filter; excite it with a noise burst and damp the loop and you get physically-modeled strings, harp, mallets. Delay = pitch, feedback = decay, damping = brightness + decay.',
+      gear:'Rings · Elements · Prophecy', chips:[['Metallic','glass'],['Ringing','reso'],['Hollow','dark']] },
+    { name:'Biquad / ZDF · TPT', aka:'digital', plot:{type:'lp',poles:4,res:0.55,drive:0.1,fc:0.54},
+      say:'Neutral (biquad) → accurate analog (ZDF)', osc:true,
+      desc:'Biquads are the clean, neutral workhorse — but their resonance can go unstable at very high Q instead of gracefully self-oscillating. Zero-Delay-Feedback / TPT resolves the loop so digital models match the analog circuit, self-oscillation and all.',
+      gear:'u-he Diva/Repro · most VSTs', chips:[['Clean','glass'],['Surgical','glass'],['Accurate','warm']] },
+  ];
+
+  var atlas = document.getElementById('atlas');
+  var canvasQueue = [];
+  TOPO.forEach(function (o) {
+    var card = document.createElement('article'); card.className = 'topo';
+    var chips = o.chips.map(function(c){ return '<span class="chip '+c[1]+'">'+c[0]+'</span>'; }).join('');
+    card.innerHTML =
+      '<div class="plot">'+
+        '<div class="badges">'+
+          '<span class="badge">'+o.aka.split('·').pop().trim()+'</span>'+
+          (o.osc?'<span class="badge osc">self-osc</span>':'<span class="badge">no osc</span>')+
+        '</div>'+
+        '<canvas aria-label="Response curve for '+o.name+'"></canvas>'+
+      '</div>'+
+      '<div class="body">'+
+        '<h3>'+o.name+'</h3>'+
+        '<div class="aka">'+o.aka+'</div>'+
+        '<p><span class="say">'+o.say+'.</span> '+o.desc+'</p>'+
+        '<div class="chips">'+chips+'</div>'+
+        '<div class="gear"><span>iconic ›</span> '+o.gear+'</div>'+
+      '</div>';
+    atlas.appendChild(card);
+    canvasQueue.push([card.querySelector('canvas'), o.plot]);
+  });
+
+  function drawAllTopo(){
+    canvasQueue.forEach(function (pair) {
+      var f = fit(pair[0]);
+      drawCurve(f.ctx, f.w, f.h, pair[1]);
+    });
+  }
+  drawAllTopo();
+
+  // ---- vocabulary families ----
+  var FAM = [
+    { f:'warm', h:'Warmth / smooth', words:'warm · fat · phat · creamy · buttery · silky · lush · round · mellow',
+      say:'"Lush, thick, creamy tones"; "less Moog cream, more airy fluff."',
+      cause:'LP rolloff of upper harmonics + soft-clipping saturation in the filter stages (rounded, mostly odd harmonics). "Creamy" also implies zipper-free sweeps.' },
+    { f:'scream', h:'Aggressive / harsh', words:'screaming · gnarly · biting · brutal · savage · ripping · nasty · snarly',
+      say:'"It really is fucking brutal"; a filter that "howls… in the best possible way."',
+      cause:'High resonance near self-oscillation, then overdriven — the peak clips and throws harsh upper harmonics. MS-20-type circuits distort the resonance path itself.' },
+    { f:'acid', h:'Squelch / acid', words:'squelchy · rubbery · elastic · liquid · gooey · wet · bubbly · acid',
+      say:'"Deliciously soggy"; "the squelch is where the acid lives."',
+      cause:'Resonant lowpass + a fast filter envelope on cutoff + note glide and accents. The glide dragging the peak is the "rubbery/elastic" part.' },
+    { f:'vocal', h:'Vocal / formant', words:'vocal · throaty · nasal · honky · boxy · wah · talking · human',
+      say:'"Wow-waah"; "good for throaty, talking synth lines."',
+      cause:'High-Q resonant peaks placed at vowel/formant frequencies. One swept peak ≈ a wah; three simultaneous peaks ≈ recognizable vowels.' },
+    { f:'reso', h:'Resonance (turning it up)', words:'ringing · singing · whistling · ping · howl · "on the edge"',
+      say:'"Like a howling microphone, right before it howls — that\'s where the magic is."',
+      cause:'Resonance is positive feedback around cutoff. Just below unity it rings; a transient tips it into a ping; over the threshold it self-oscillates into a near-sine you can pitch.' },
+    { f:'glass', h:'Brightness / tone', words:'bright · glassy · glossy · sparkly · airy · open // dark · muffled · dull',
+      say:'"Clear and glossy" all the way to "a fully overdriven roar."',
+      cause:'Cutoff position on a lowpass. "Glassy/sparkly/airy" = high cutoff plus a high-frequency resonant peak; "muddy" = low-mid energy left in.' },
+    { f:'dirt', h:'Texture / dirt', words:'gritty · grungy · crunchy · buzzy · fuzzy · filthy · fried',
+      say:'"Feed the output back in and it gets gnarly and fried-bacon-y."',
+      cause:'Distortion — a drive stage, an overloaded input, cranked resonance overloading the circuit, or feedback routing. Hard vs. soft clipping separates "grit" from "warm."' },
+    { f:'motion', h:'Motion (filter moving)', words:'sweeping · breathing · evolving · morphing · wobble · warble · watery',
+      say:'"Makes a bassline breathe"; "weird, shape-shifting, off-kilter wobbles."',
+      cause:'Modulating cutoff over time — slow LFO = breathing; fast/audio-rate = wobble/warble/FM; crossfading filter mode = morphing. Resonance makes the moving peak audible.' },
+    { f:'dark', h:'Analog "warm" vs digital "harsh"', words:'organic · alive · musical // shrill · brittle · clinical · sterile',
+      say:'"Night and day — with resonance up, analog blows digital out of the water."',
+      cause:'An idiom of its own. Attributed to analog components drifting/behaving non-linearly and self-oscillating musically — the gap historically shows up most with resonance cranked.' },
+  ];
+  var vocab = document.getElementById('vocab');
+  FAM.forEach(function (v) {
+    var el = document.createElement('article');
+    el.className = 'fam'; el.setAttribute('data-f', v.f);
+    el.innerHTML =
+      '<h3>'+v.h+'</h3>'+
+      '<div class="words">'+v.words+'</div>'+
+      '<div class="say">'+v.say+'</div>'+
+      '<div class="cause"><b>Cause:</b> '+v.cause+'</div>';
+    vocab.appendChild(el);
+  });
+
+  // ---- comparison framings ----
+  var VS = [
+    { a:'Moog', b:'Oberheim', p:'Fat &amp; warm vs. clean &amp; smooth. 24 dB transistor ladder (thick, saturated) against a 12 dB OTA state-variable (creamy, open — "needs overdrive to fatten for bass").' },
+    { a:'Transistor', b:'Diode', p:'Same 24 dB ladder family, different flavor. Transistor (Moog) = warm, fat, smooth resonance. Diode (303) = sharper, more aggressive peak — squelchy and dirty.' },
+    { a:'Ladder', b:'State-variable', p:'Fixed, colored, punchy lowpass vs. versatile morphing multimode (LP ↔ notch ↔ HP). Framed as vintage character vs. flexibility.' },
+    { a:'MS-20', b:'Polivoks', p:'Aggressive vs. even-more-brutal. The MS-20 is the community\'s benchmark for "screaming/gnarly" — and the Polivoks is described as harsher still.' },
+    { a:'East Coast', b:'West Coast', p:'The big one. East = subtractive resonant 24 dB ladder, "start rich and carve." West = no resonant ladder at all — lowpass gates (plucky, organic) plus wavefolding and FM, "start simple and add."' },
+    { a:'Clean / surgical', b:'Characterful / vibey', p:'The modern-vs-vintage axis. Serum &amp; precision digital = clean, versatile, huge palette. Diva &amp; hardware clones = warm, quirky. Versatility and character framed as a tradeoff.' },
+  ];
+  var versus = document.getElementById('versus');
+  VS.forEach(function (v) {
+    var el = document.createElement('div'); el.className = 'vs';
+    el.innerHTML = '<div class="pair"><span class="a">'+v.a+'</span><span class="x">vs</span><span class="b">'+v.b+'</span></div><p>'+v.p+'</p>';
+    versus.appendChild(el);
+  });
+
+  // ---- genre playbook ----
+  var PLAY = [
+    { g:'Acid', filt:'diode ladder · 18 dB · high res',
+      tech:'One envelope drives cutoff; high resonance makes the squelch; per-step accent bumps cutoff + res + level; slide glues notes. The magic is the interaction.',
+      recipe:'saw/square · mono\nres HIGH · cutoff LOW\nenv-mod HIGH · decay = the performance\naccent + slide on steps\noverdrive the VCF output',
+      words:'squelch · wow · blip · liquid · rubbery' },
+    { g:'Dub techno', filt:'Juno-style · bandpass · 12 dB',
+      tech:'A soft minor-7 stab washed in dub delay/reverb, its brightness performed live by riding HPF/LPF so chords dive in and out of the murk.',
+      recipe:'poly + Juno chorus ON\nbandpass ~450 Hz home base\nslow attack, medium decay\nride cutoff up/down by hand, bar to bar\nfeed dark reverb + modulated delay',
+      words:'diving · wash · murky · deep · hypnotic' },
+    { g:'DnB / Reese', filt:'serial + moving notches / comb',
+      tech:'Two detuned saws phase-cancel into a self-modulating tone; then moving notches (or a double-notch that spreads and slides) carve the vowel-like "tear."',
+      recipe:'2× saw · detune 5–10¢ (deep) → 30–50¢ (neuro)\nsub sine underneath\ndouble notch: move together + spread apart\nLFO on cutoff, 1/8–1/16 synced\nheavy distortion for the bite',
+      words:'growl · tear · morph · hollow · vowely' },
+    { g:'Dubstep', filt:'Moog 24 dB LP · formant',
+      tech:'LFO on cutoff = the wobble, and the LFO rate/shape becomes the rhythm. Swap in a formant filter and automate its position to make the bass talk.',
+      recipe:'growl wavetable + sub\n24 dB LP · cutoff ~20%\nLFO → cutoff, tempo-synced 1/4→1/16\nsine LFO = smooth, square = chopped\nformant/French-LP + automate vowel · post drive/OTT',
+      words:'wobble · growl · talking · filthy · chops' },
+    { g:'House / French touch', filt:'resonant LP + HP automation',
+      tech:'Automated filter sweeps across a sampled disco loop — open from murk to full brightness over 8–16 bars, slam shut before the drop. Resonance rides along.',
+      recipe:'loop a disco/funk bar · group it\none LPF on the group\ncutoff low → fully open over ~16 bars\nHPF ~90 Hz in verse, drop at the drop\nride resonance up with cutoff · sidechain pump',
+      words:'filtered house · pump · sweep · phasey · disco' },
+    { g:'Ambient / drone', filt:'lowpass gate + slow LPF',
+      tech:'Two flavors: a vactrol LPG pinged by a short envelope for organic plucks (louder = brighter), or slow unsynced LFOs on cutoff so a pad "breathes" and never repeats.',
+      recipe:'LPG: square-ish tone · short AD → ping · dial decay\npad: 7–8 voice unison saw · gentle res\ntwo+ unsynced slow LFOs on cutoff\nslow attack / long release · drown in reverb',
+      words:'breathing · organic · plucky · bloom · glacial' },
+    { g:'Synthwave', filt:'resonant LP + snappy env',
+      tech:'A resonant lowpass with a fast filter envelope makes a per-note "wah" pluck; PWM and slow narrow vibrato sell the vintage-instrument feel.',
+      recipe:'saw + square · cutoff 400–800 Hz\nres 20–35% (crank for squelch)\nfilter env: A 0 · D 200–400 ms · S ~30%\nLFO → cutoff at 1/8 triplet\nsupersaw lead + ~6 Hz vibrato',
+      words:'bright · wah · pluck · PWM · neon · retro' },
+    { g:'Industrial / EBM / hard techno', filt:'MS-20 / Polivoks / Wasp',
+      tech:'Overdrive the filter until resonance self-oscillates and distorts. Growl = self-osc beating against the input; scream = overdriven to square; warble = the chaotic Polivoks/Wasp version.',
+      recipe:'dirty non-linear filter (MS-20/Polivoks/Wasp)\n2+ detuned saws or FM for metal\nres cranked toward self-oscillation\nsweep cutoff under heavy drive\npre + post distortion',
+      words:'screaming · growl · warble · abrasive · nasty' },
+    { g:'Lo-fi / hip-hop', filt:'gentle LP / BP + tape warble',
+      tech:'A shallow lowpass rolls off the crispy highs so the sample sits "behind a wall"; tape wow &amp; flutter add the warble. Vibe-first, not surgical.',
+      recipe:'LP gentle curve from ~3 kHz\nbandpass for a smaller/telephone feel\nadd tape wow (slow drift) + flutter\nvinyl crackle · light saturation · soft sidechain',
+      words:'muffled · dusty · underwater · warm · warble' },
+    { g:'Trance / psytrance', filt:'resonant LP sweeps + gate',
+      tech:'Resonant LPF sweeps open across a build for tension/release; a square-LFO trance gate chops sustained chords; psy bass rolls 16ths shaped by a short filter env.',
+      recipe:'psy bass: tri/square · mono · glide 5–15 ms\nshort filter env → punchy blips · 1/16 roll @140+\ngate: supersaw chord + square LFO on amp\nsweep: 12 dB LP from ~15 kHz down into the drop',
+      words:'rolling · tension/release · build · gated · uplifting' },
+  ];
+  var pg = document.getElementById('playbook-grid');
+  PLAY.forEach(function (p) {
+    var el = document.createElement('article'); el.className = 'tech play';
+    el.innerHTML =
+      '<div class="filt">'+p.filt+'</div>'+
+      '<h3>'+p.g+'</h3>'+
+      '<p>'+p.tech+'</p>'+
+      '<div class="recipe">'+p.recipe+'</div>'+
+      '<div class="words">'+p.words+'</div>';
+    pg.appendChild(el);
+  });
+
+  // ---- EJ line map ----
+  var EJ = [
+    { c:'reso', name:'EJ SVF Filter', lin:'State-variable — the <b>Oberheim SEM</b> lineage',
+      move:'Continuous LP → notch → HP morph knob; optional self-oscillation with key-track so it doubles as a tuned sine source.',
+      why:'Smooth, silky, open, versatile, morphing.',
+      presets:['Cherries & Cream','Morph Rider','Open Air','Notch Sweep'] },
+    { c:'warm', name:'EJ Ladder Filter', lin:'Transistor / diode ladder — <b>Moog</b> warmth &amp; <b>303</b> squelch in one',
+      move:'Drive folded into the resonance path (not post-only); a mode switch for transistor "fat" vs diode "acid"; 24 dB with the classic bass-thinning modeled as an option.',
+      why:'Fat, warm, creamy → dirty, squelchy, biting.',
+      presets:['Fat Bottom','Acid Rubber','Cream 24','Squelch Rider'] },
+    { c:'vocal', name:'EJ Auto Wah', lin:'Envelope-following <b>bandpass</b> — the formant/wah family',
+      move:'Sensitivity + range that parks the peak in the 250 Hz–1 kHz vowel band; add a second peak for true vowel morphing (ah–ee–oh).',
+      why:'Vocal, throaty, talking, nasal, wah.',
+      presets:['Talkbox','Throaty','Wow-Waah','Vowel Rider'] },
+    { c:'dirt', name:'EJ Gritty Bandpass', lin:'Bandpass + drive — <b>Steiner-Parker / Wasp</b> territory',
+      move:'CMOS-style grit baked into the filtering itself; feedback/resonance that keeps low end at high Q (the Steiner trick).',
+      why:'Buzzy, gritty, nasal, in-your-face, dirty.',
+      presets:['Jar of Bees','Bark','Buzzsaw','Speaker Ripper'] },
+    { c:'scream', name:'EJ Ring Mod', lin:'The <b>filter-FM</b> cousin — inharmonic &amp; metallic',
+      move:'Pairs naturally with the filters for audio-rate cutoff modulation; dissonant intervals give the bell/metallic/raspy tones.',
+      why:'Metallic, clangorous, gnarly, robotic.',
+      presets:['Bell Metal','Robot Throat','Clang','Inharmonic'] },
+    { c:'motion', name:'EJ Phaser', lin:'Cascaded <b>allpass</b> stages summed with dry',
+      move:'2/4/6-stage selector for shallow shimmer vs deep jet-sweep; resonance/feedback for the sharper notches.',
+      why:'Swooshing, jet, swirling, sweeping.',
+      presets:['Jet Sweep','Swirl 6','Shallow Shimmer','Feedback Notch'] },
+    { c:'motion', name:'EJ Flanger', lin:'Short modulated <b>comb</b> — delay + feedback',
+      move:'Positive vs negative feedback (full harmonics vs odd-only, octave down); through-zero option for the tape-flange sweep.',
+      why:'Metallic, whooshing, jet-plane, hollow.',
+      presets:['Jet Plane','Through Zero','Metal Comb','Hollow Sweep'] },
+    { c:'glass', name:'EJ Chorus', lin:'The <b>Juno</b> combo — filter + BBD chorus made the sound',
+      move:'A reminder that "the Juno sound" is filter + chorus together; pairs with the LP filters to fatten a single-oscillator patch into a lush wash.',
+      why:'Lush, silky, dreamy, wide, dimensional.',
+      presets:['Juno Wash','Silk Wide','Dream Strings','Dimension'] },
+  ];
+  var ejm = document.getElementById('ejmap');
+  EJ.forEach(function (e) {
+    var el = document.createElement('article'); el.className = 'ej'; el.setAttribute('data-c', e.c);
+    var chips = e.presets.map(function(p){ return '<span class="preset">'+p+'</span>'; }).join('');
+    el.innerHTML =
+      '<h3>'+e.name+'</h3>'+
+      '<div class="lineage">'+e.lin+'</div>'+
+      '<div class="row2"><span class="k">Sells as</span>'+e.why+'</div>'+
+      '<div class="row2"><span class="k">Feature worth exposing</span>'+e.move+'</div>'+
+      '<div class="row2"><span class="k">Preset names</span><div class="presets">'+chips+'</div></div>';
+    ejm.appendChild(el);
+  });
+
+  // ---- eurorack module atlas ----
+  var MOD = [
+    { n:'Ripples', m:'Mutable', c:'glass', k:'Liquid SVF · workhorse',
+      d:'The community\'s "just works" analog multimode — <span class="say">super fat, juicy, creamy, really liquid.</span> Resonance compensation keeps output level up.',
+      f:'2/4-pole · built-in VCA · overdrive input' },
+    { n:'Blades', m:'Mutable', c:'dirt', k:'Dual filter + wavefolder',
+      d:'Dual 12 dB multimode with continuous LP→BP→HP morph and a Zener soft-clip → two-stage wavefolder. <span class="say">Buttery to harsh and aggressive.</span>',
+      f:'morph CV · wavefolder · series/parallel' },
+    { n:'Rings', m:'Mutable', c:'reso', k:'Modal / string resonator',
+      d:'Physical-modeling resonator — modal filter bank + a comb-filter sympathetic-string network. <span class="say">Clangy bells, kotos, struck metal.</span>',
+      f:'excited by external audio · polyphonic' },
+    { n:'Optomix', m:'Make Noise', c:'motion', k:'Vactrol low-pass gate',
+      d:'The West-Coast LPG — <span class="say">organic, plucky, woody, the Buchla bongo.</span> DAMP moves decay from long-ringing to muted, like a palm on a drum head.',
+      f:'STRIKE input · brightness+amplitude together' },
+    { n:'Three Sisters', m:'Mannequins', c:'vocal', k:'Triple linked / formant',
+      d:'Three filters tied by FREQ/SPAN/QUALITY — a crossover, a <span class="say">vowel/formant</span> bank, or a trinity of self-oscillating sines you play as chords.',
+      f:'formant mode · triple self-osc · ping' },
+    { n:'Morpheus', m:'Rossum', c:'vocal', k:'Z-plane morphing',
+      d:'14-pole digital Z-plane filter (from the E-mu Morpheus). Morphs <span class="say">"oo" into "ee" into "ah"</span> across a 3-D cube of responses; some cubes are wicked phasers.',
+      f:'stereo · CV morph in 3 dims · built-in distortion' },
+    { n:'Linnaeus', m:'Rossum', c:'reso', k:'Thru-zero stereo SVF',
+      d:'Stereo state-variable that FMs its cutoff through zero and stays stable. <span class="say">Super smooth to super gnarly;</span> excellent ping, rings for a long time.',
+      f:'true stereo · thru-zero FM · per-channel response' },
+    { n:'Filter 8', m:'Joranalogue', c:'glass', k:'8-out · neutral',
+      d:'Eight simultaneous outputs and an 8-phase sine oscillator. <span class="say">A neutral starting point</span> — prized for its lack of inherent character vs. brash SEM/Wasp designs.',
+      f:'ping = 8 timbres (BP4 bongos) · no res loss' },
+    { n:'Morgasmatron', m:'Intellijel', c:'scream', k:'Dual · Korgasmatron',
+      d:'Crossfading dual six-mode filter with a ProCo RAT-modeled overdrive. <span class="say">Beefy, aggressive, all-new howl,</span> plus clangorous ring modulation.',
+      f:'series/parallel · Q-Drive · ring mod' },
+    { n:'SMR', m:'4ms', c:'reso', k:'Spectral multiband resonator',
+      d:'Six resonant bands quantized to musical scales — the bands form a chord you ROTATE and SPREAD. <span class="say">Ethereal chords, eerie ambiance,</span> rings like a marimba when struck.',
+      f:'scale/chord quantized · vocoding via 2nd SMR' },
+    { n:'Bark Filter', m:'Verbos', c:'vocal', k:'12-band formant bank',
+      d:'Analog fixed filter bank on the psychoacoustic Bark scale, each band with an envelope follower. A <span class="say">multiband formant filter</span> — patch it into a 6-band vocoder.',
+      f:'center/width/tilt scan · per-band followers' },
+    { n:'Fumana', m:'Frap Tools', c:'vocal', k:'Dual 16-band spectral',
+      d:'Two 16-band banks — one processes, one analyses — for full spectral transfer/vocoding. <span class="say">Gorgeously smooth and buttery;</span> turns everything organic.',
+      f:'spectral transfer · 4 VC animation macros' },
+    { n:'Cunsa', m:'Frap Tools', c:'scream', k:'Quad pingable',
+      d:'Four multimode filters with per-filter saturation. <span class="say">"Sound seasoning"</span> — high clip = fat pure resonance; low clip lets the stages saturate and scream.',
+      f:'4×1 / 2×2 / 1×4 · ping with decay curves' },
+    { n:'A-124 Wasp', m:'Doepfer', c:'dirt', k:'CMOS · the dirty one',
+      d:'12 dB multimode built from CMOS inverters abused as op-amps. <span class="say">Delightfully dirty, cranky, angry.</span> Community shorthand: "Ripples is clean, the Wasp is dirty and mean."',
+      f:'inherent CMOS grit · gets nastier with level' },
+    { n:'MMF / RES-4', m:'Cwejman', c:'glass', k:'The clean gold standard',
+      d:'The recurring <span class="say">"king of Eurorack filters"</span> for pristine hifi analog — the cleanest sine you can get; RES-4 "as acoustic as an analog synth can get," a pinging favorite.',
+      f:'pristine · precise · excels at pinging' },
+    { n:'Filterbank 2', m:'Sherman', c:'scream', k:'External screaming box',
+      d:'Dual filters + murderous distortion + filter FM. <span class="say">The benchmark for obliterating overdrive</span> no Euro module matches — but clean and warm below noon. Character rides input gain.',
+      f:'FM/AM · env follower · screeching resonance' },
+    { n:'Black Polivoks VCF', m:'Erica Synths', c:'scream', k:'Russian nasty',
+      d:'Authentic Polivoks using original K140UD12 ICs. Smooth with no resonance, <span class="say">wet, unstable, pretty crazy</span> with it up — "distorts in the most organic way."',
+      f:'genuine Soviet chips · aggressive drones' },
+    { n:'tràigh', m:'Instruo', c:'warm', k:'Transistor ladder',
+      d:'Classic 24 dB Moog-ladder lineage with a 3-channel mixer. <span class="say">Fat, warm, a comforting cushion of sound</span> — reputedly "the sweetest self-oscillations of any filter."',
+      f:'ladder warmth · sweet self-osc' },
+  ];
+  var mg = document.getElementById('modules-grid');
+  MOD.forEach(function (o) {
+    var el = document.createElement('article'); el.className = 'mod'; el.setAttribute('data-c', o.c);
+    el.innerHTML =
+      '<div class="mhead"><h3>'+o.n+'</h3><span class="maker">'+o.m+'</span></div>'+
+      '<div class="kind">'+o.k+'</div>'+
+      '<p>'+o.d+'</p>'+
+      '<div class="feat"><span>›</span> '+o.f+'</div>';
+    mg.appendChild(el);
+  });
+
+  // ---- redraw on resize + theme change ----
+  var rt;
+  function redrawAll(){
+    heroSetup();
+    if (reduce) drawCurve(heroState.ctx, heroState.w, heroState.h, { type:'lp', poles:4, res:0.85, drive:0.6, fc:0.5, big:true });
+    drawAllTopo();
+  }
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(redrawAll, 150); });
+  var mo = new MutationObserver(function(){ redrawAll(); });
+  mo.observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll);
+})();
+</script>
